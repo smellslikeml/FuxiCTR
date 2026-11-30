@@ -1,0 +1,36 @@
+### Tiny data for tests only
+tiny_parquet:
+    data_root: ../../data/
+    data_format: parquet
+    train_data: ../../data/tiny_parquet/train.parquet
+    valid_data: ../../data/tiny_parquet/valid.parquet
+    test_data: ../../data/tiny_parquet/test.parquet
+
+### BARS benchmark blocks (obtained via the BARS/RecData download flow)
+criteo_x1:
+    data_root: ../../../data/Criteo/
+    data_format: csv
+    train_data: ../../../data/Criteo/Criteo_x1/train.csv
+    valid_data: ../../../data/Criteo/Criteo_x1/valid.csv
+    test_data: ../../../data/Criteo/Criteo_x1/test.csv
+
+avazu_x1:
+    data_root: ../../../data/Avazu/
+    data_format: csv
+    train_data: ../../../data/Avazu/Avazu_x1/train.csv
+    valid_data: ../../../data/Avazu/Avazu_x1/valid.csv
+    test_data: ../../../data/Avazu/Avazu_x1/test.csv
+
+kkbox_x1:
+    data_root: ../../../data/KKBox/
+    data_format: csv
+    train_data: ../../../data/KKBox/KKBox_x1/train.csv
+    valid_data: ../../../data/KKBox/KKBox_x1/valid.csv
+    test_data: ../../../data/KKBox/KKBox_x1/test.csv
+
+frappe_x1:
+    data_root: ../../../data/Frappe/
+    data_format: csv
+    train_data: ../../../data/Frappe/Frappe_x1/train.csv
+    valid_data: ../../../data/Frappe/Frappe_x1/valid.csv
+    test_data: ../../../data/Frappe/Frappe_x1/test.csv
