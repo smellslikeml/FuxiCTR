@@ -93,6 +93,8 @@ def build_model(tmp_path, **overrides):
     }
     params.update(overrides)
     model = flmnet_mod.FLMNet(MockFeatureMap(), **params)
+    # the host ``fit`` loop sets this before any train_step call (default 10.0)
+    model._max_gradient_norm = 10.0
     return model
 
 
@@ -248,7 +250,7 @@ class TestFLMNetClosedForm:
         variance = tower.closed_form_variance(captured["x0p"],
                                               captured["gate_factors"],
                                               captured["mixers"])
-        sigma = torch.sqrt(variance)
+        sigma = torch.sqrt(variance).view(-1, 1)
         expected = torch.zeros_like(logit)
         for xi, lam in zip(flmnet_mod.GH_XI, flmnet_mod.GH_LAMBDA):
             expected = expected + lam * (F.softplus(logit + xi * sigma) - F.softplus(logit))
@@ -314,6 +316,7 @@ class TestFLMNetModelIntegration:
         seed_everything(2024)
         model = build_model(tmp_path, tower_layers=TOWER_LAYERS, gate_m=GATE_M,
                             kappa=2.0, mask_rho=MASK_RHO)
+        perturb_gate_betas(model.tower)  # beta=0 init gives tables exactly-zero grad
         model.train()
         inputs = make_inputs(batch=16)
         y_true = model.get_labels(inputs)

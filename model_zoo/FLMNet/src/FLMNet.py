@@ -121,7 +121,7 @@ class FLMNetTower(nn.Module):
         self.mixer_U = nn.Parameter(torch.empty(tower_layers, self.width, num_fields * gate_m))
         self.mixer_c = nn.Parameter(torch.zeros(tower_layers, self.width))
         # linear readout head: z_bar = w . x_L + b_0
-        self.readout_w = nn.Parameter(torch.empty(self.width))
+        self.readout_w = nn.Parameter(torch.empty(1, self.width))
         self.readout_b = nn.Parameter(torch.zeros(1))
         self.init_weights()
 
@@ -291,6 +291,7 @@ class FLMNet(BaseModel):
                                      **kwargs)
         self.feature_map = feature_map
         self.embedding_dim = embedding_dim
+        self.kappa = kappa
         self.embedding_layer = FeatureEmbedding(feature_map, embedding_dim)
         num_fields = feature_map.num_fields
         width = feature_map.sum_emb_out_dim()  # h = C * d, QNN pattern
